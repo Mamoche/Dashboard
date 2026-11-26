@@ -1,4 +1,4 @@
-body{
+body {
     background: linear-gradient(123deg, white, grey);
     height: 100vh;
     display: flex;
@@ -8,8 +8,8 @@ body{
 
 .Account {
     background: rgb(167, 44, 44);
-    display:flex;
-    flex-direction:column;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     border: none;
@@ -17,37 +17,77 @@ body{
     padding: 100px 75px;
     gap: 10px;
 }
+
 .theApp {
     background: transparent;
-    display:flex;
-    flex-direction:column;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 10px;
 }
-#theApp{
+
+#theApp {
     display: none;
 }
-.greetingsClock{
-      background-color: rgba(0, 0, 0, 0.5);
+
+.greetingsClock {
+    background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-     border-radius: 12px;
-    display:flex;
-    flex-direction:column;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 100px 75px;
     gap: 10px;
 }
-.use{
-    background: rgb(23, 200 ,100 );
+
+.use {
+    background: rgb(23, 200, 100);
     border: none;
     border-radius: 12px;
     cursor: pointer;
     padding: 10px 8px;
     transition: all 0.4s;
 }
-.use:hover{
+
+.use:hover,
+#addTask:hover{
     padding: 12px 10px;
+}
+
+.todo {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction:row;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 75px;
+    gap: 10px;
+}
+#addTask{
+    background: rgb(23, 200, 100);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 10px 8px;
+    transition: all 0.4s;
+}
+.delete-btn{
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgb(167, 47, 47);
+    padding: 8px;
+    transition: all 0.3s;
+}
+.delete-btn:hover{
+    padding: 11px;
 }
