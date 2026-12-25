@@ -55,7 +55,8 @@ body {
 }
 
 .use:hover,
-#addTask:hover{
+#addTask:hover,
+#settingBtn:hover{
     padding: 12px 10px;
 }
 
@@ -66,7 +67,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     display: flex;
-    flex-direction:row;
+    flex-direction:column;
     justify-content: center;
     align-items: center;
     padding: 100px 75px;
@@ -90,4 +91,22 @@ body {
 }
 .delete-btn:hover{
     padding: 11px;
+}
+.task{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.upBtn{
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: end;
+}
+#settingBtn{
+     background:gray;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 10px 8px;
+    transition: all 0.4s;
 }

@@ -1,6 +1,6 @@
 const accountDisplay = document.getElementById("Account");
 const enterName = document.getElementById("enterName");
-const appDispalay = document.getElementById("theApp");
+const appDisplay = document.getElementById("theApp");
 const nameInput = document.getElementById("name");
 const genderInput = document.getElementById("genderInput");
 const greetings = document.getElementById("Greetings");
@@ -8,10 +8,15 @@ const clock = document.getElementById("clock");
 const addTask = document.getElementById("addTask");
 const todo = document.getElementById("todo");
 const list = document.getElementById("list");
+const storedUsername = localStorage.getItem("username");
+const storedGender = localStorage.getItem("gender");
+const storedListToDo = localStorage.getItem("listTodo");
+localStorage.clear()
 let username;
 let gender;
 let time = new Date();
 let listTodo = [];
+loadDashBoard();
 enterName.addEventListener("click", () => {
   username = nameInput.value.trim();
   gender = genderInput.value;
@@ -20,8 +25,9 @@ enterName.addEventListener("click", () => {
     return;
   }
   accountDisplay.style.display = "none";
-  appDispalay.style.display = "flex";
+  appDisplay.style.display = "flex";
   displayTime();
+  saveData();
   if (gender == "Male") {
     greetings.textContent = "Hello, Mr. " + username;
   } else if (gender == "Female") {
@@ -45,8 +51,10 @@ addTask.addEventListener("click", () => {
     return;
   }
   listTodo.push(task);
+   saveData();
   updateList();
 });
+
 function updateList() {
   list.innerHTML = "";
   listTodo.forEach((task, index) => {
@@ -56,15 +64,42 @@ function updateList() {
                     <button class="delete-btn" data-index="${index}">x</button>
                 `;
     list.appendChild(li);
-    document.querySelectorAll(".delete-btn").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const index = parseInt(this.getAttribute("data-index"));
-        listTodo.splice(index, 1);
-        updateList();
-      });
-    });
   });
 }
+list.addEventListener("click", function (e) {
+  if (e.target.classList.contains("delete-btn")) {
+    const index = parseInt(e.target.getAttribute("data-index"));
+    listTodo.splice(index, 1);
+    updateList();
+  }
+});
+function saveData() {
+  localStorage.setItem("username", username);
+  localStorage.setItem("gender", gender);
+  localStorage.setItem("listTodo", listTodo);
+}
+function loadDashBoard() {
+  const valid = (v) => v != null && v !== "" && v !== "undefined";
+  if (valid(storedGender) && valid(storedUsername)) {   
+    accountDisplay.style.display = "none";
+    appDisplay.style.display = "flex";
+    displayTime();
+    saveData();
+    listTodo = storedListToDo;
+    updateList();
+    if (storedGender === "Male") {
+      greetings.textContent = "Hello, Mr. " + storedUsername;
+    } else if (storedGender === "Female") {
+      greetings.textContent = "Hello, Misses " + storedUsername;
+    } else {
+      greetings.textContent = "Greetings my dear " + storedUsername;
+    }
+  } else {
+    accountDisplay.style.display = "flex";
+    appDisplay.style.display = "none";
+  }
+}
+
 /*TODO:
 1- system of name = true
 2- clock = true
@@ -74,3 +109,8 @@ function updateList() {
 6- Way of openning(custome)
 7-memory
 */
+/*
+--All the bugs 
+1- When you delete one element from the todo list all the element after it are also deleted = it's solved
+2- It doesn't save correctly 
+ */
