@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="Account" id="Account">
-        
+
         <h1>Welcome to our dashboard, Please Enter your name.</h1>
         <input type="text" id="name" placeholder="give us a way to call you (may be changed with settings)">
         <select id="genderInput">
@@ -20,15 +22,30 @@
         <button class="use" id="enterName">Enter</button>
     </div>
     <div class="theApp" id="theApp">
+        <div class="hideThings" id="hideThings">
+            <div class="resethWindow" id="resetWindow">
+            <h1>Are you sure you want to delete everything ?</h1>
+            <button id="cancelReset">cancel</button>
+            <button id="acceptReset">Reset</button>
+        </div>
+        </div>
+        <div class="upBtn">
+            <button id="settingBtn">⚙︎</button>
+            <button id="resetBtn">⟲</button>
+        </div>
         <div class="greetingsClock">
             <h1 id="Greetings"></h1>
             <h3 id="clock">It's: </h3>
         </div>
         <div class="todo">
-            <input type="text" name="" id="todo" placeholder="What do you have to do ? "> <button id="addTask" >+</button>
-             <ul class = "list" id="list"></ul>
-        </div>        
+            <h1>Your task: </h1>
+            <div class="task">
+                 <input type="text" name="" id="todo" placeholder="What do you have to do ? "> <button id="addTask" >+</button>
+            </div>
+            <ul class="list" id="list"></ul>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>
