@@ -8,10 +8,15 @@ const clock = document.getElementById("clock");
 const addTask = document.getElementById("addTask");
 const todo = document.getElementById("todo");
 const list = document.getElementById("list");
+const resetBtn = document.getElementById("resetBtn");
+const hideThings = document.getElementById("hideThings");
+const resetWindow = document.getElementById("resetWindow");
+const acceptReset = document.getElementById("acceptReset");
+const cancelReset = document.getElementById("cancelReset");
+//stored value
 const storedUsername = localStorage.getItem("username");
 const storedGender = localStorage.getItem("gender");
-const storedListToDo = localStorage.getItem("listTodo");
-localStorage.clear()
+const storedListToDo = loadArray("listTodo");
 let username;
 let gender;
 let time = new Date();
@@ -70,13 +75,15 @@ list.addEventListener("click", function (e) {
   if (e.target.classList.contains("delete-btn")) {
     const index = parseInt(e.target.getAttribute("data-index"));
     listTodo.splice(index, 1);
+    saveData();
     updateList();
   }
 });
+//save things/ handle memory
 function saveData() {
   localStorage.setItem("username", username);
   localStorage.setItem("gender", gender);
-  localStorage.setItem("listTodo", listTodo);
+  localStorage.setItem("listTodo", JSON.stringify(listTodo));
 }
 function loadDashBoard() {
   const valid = (v) => v != null && v !== "" && v !== "undefined";
@@ -84,7 +91,6 @@ function loadDashBoard() {
     accountDisplay.style.display = "none";
     appDisplay.style.display = "flex";
     displayTime();
-    saveData();
     listTodo = storedListToDo;
     updateList();
     if (storedGender === "Male") {
@@ -99,7 +105,34 @@ function loadDashBoard() {
     appDisplay.style.display = "none";
   }
 }
-
+function loadArray(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+//reset
+resetBtn.addEventListener("click", ()=>{
+  hideThings.style.display = "flex";
+  resetWindow.style.display = "block";
+  cancelReset.addEventListener("click", ()=>{
+    hideThings.style.display = "none";
+    resetWindow.style.display = "none";
+  });
+  acceptReset.addEventListener("click", ()=>{
+    resetData();
+  });
+});
+function resetData(){
+  localStorage.clear();
+  appDisplay.style.display = "none"
+  hideThings.style.display = "none";
+  resetWindow.style.display = "none";
+  accountDisplay.style.display = "flex"
+}
 /*TODO:
 1- system of name = true
 2- clock = true
@@ -112,5 +145,5 @@ function loadDashBoard() {
 /*
 --All the bugs 
 1- When you delete one element from the todo list all the element after it are also deleted = it's solved
-2- It doesn't save correctly 
+2- It reset everything after a refresh = it was solved
  */
