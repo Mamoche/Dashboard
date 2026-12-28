@@ -93,6 +93,8 @@ function loadDashBoard() {
     displayTime();
     listTodo = storedListToDo;
     updateList();
+    username = storedUsername;
+    gender = storedGender;
     if (storedGender === "Male") {
       greetings.textContent = "Hello, Mr. " + storedUsername;
     } else if (storedGender === "Female") {
@@ -128,7 +130,7 @@ resetBtn.addEventListener("click", ()=>{
 });
 function resetData(){
   localStorage.clear();
-  appDisplay.style.display = "none"
+  appDisplay.style.display = "none";
   hideThings.style.display = "none";
   resetWindow.style.display = "none";
   accountDisplay.style.display = "flex"
@@ -137,7 +139,7 @@ function resetData(){
 1- system of name = true
 2- clock = true
 3- weather(API)
-4- todo list
+4- todo list = true
 5- theme (custome)
 6- Way of openning(custome)
 7-memory
